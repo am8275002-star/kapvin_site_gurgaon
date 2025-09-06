@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kapvin — Smart Solutions for Your Business</title>
+  <meta name="description" content="Kapvin delivers smart, reliable business solutions — from digital services to on‑ground execution. Get a quick quote today." />
+  <meta name="keywords" content="Kapvin, business solutions, services, digital, marketing, logistics" />
+  <meta property="og:title" content="Kapvin — Smart Solutions for Your Business" />
+  <meta property="og:description" content="Smart, reliable, and fast. Explore Kapvin’s services and pricing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kapvin.example" />
+  <meta property="og:image" content="/favicon.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a7cff'/%3E%3Ctext x='50' y='58' font-size='52' text-anchor='middle' fill='white' font-family='Arial, Helvetica, sans-serif'%3EK%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#0b0f1a;           /* page background */
+      --panel:#111726;        /* elevated panels */
+      --muted:#9aa4b2;        /* secondary text */
+      --brand:#0a7cff;        /* primary brand */
+      --accent:#22d3ee;       /* accent / gradient */
+      --ring:rgba(10,124,255,.35);
+      --ok:#16a34a; --warn:#f59e0b;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,"Noto Sans",sans-serif;background:linear-gradient(180deg,#0b0f1a 0%,#0b1220 40%,#0c1426 100%);color:#e5e7eb}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1200px,92%);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.1rem;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));backdrop-filter:saturate(120%) blur(6px);box-shadow:0 10px 24px rgba(0,0,0,.25);transition:.2s}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.18)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--accent));border:none;color:#fff}
+    .btn.ghost{background:transparent;border-color:rgba(255,255,255,.18)}
+    .chip{display:inline-block;padding:.35rem .65rem;border-radius:999px;background:rgba(34,211,238,.12);color:#8be9ff;border:1px solid rgba(34,211,238,.35);font-size:.82rem}
+    nav{position:sticky;top:0;z-index:50;background:rgba(11,15,26,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    nav .bar{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.3px}
+    .logo-mark{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 210deg at 50% 50%,var(--brand),var(--accent));display:grid;place-items:center}
+    .logo-mark svg{width:20px;height:20px;fill:white}
+    .navlinks{display:flex;gap:1rem;align-items:center}
+    .navlinks a{opacity:.85;padding:.55rem .8rem;border-radius:10px}
+    .navlinks a:hover{background:rgba(255,255,255,.06);opacity:1}
+    .hero{padding:6rem 0 5rem;position:relative;overflow:hidden}
+    .glow{position:absolute;inset:-30% -30% auto auto;width:520px;height:520px;background:radial-gradient(closest-side,rgba(10,124,255,.25),transparent 70%);filter:blur(10px);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.1;margin:0 0 1rem}
+    .lead{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--muted);max-width:60ch}
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:1.2rem}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    section{padding:3.2rem 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+    .section-title h2{font-size:clamp(1.4rem,2.2vw,2rem);margin:0}
+    .muted{color:var(--muted)}
+    .feature{display:flex;gap:.9rem}
+    .feature svg{flex:0 0 28px}
+    .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+    .price{font-size:2rem;font-weight:800}
+    .faq details{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1rem}
+    .faq summary{cursor:pointer;font-weight:600}
+    .faq details+details{margin-top:.7rem}
+    .footer{border-top:1px solid rgba(255,255,255,.08);padding:2rem 0;color:#cbd5e1}
+    .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .kpi .card{text-align:center}
+    .contact-form{display:grid;gap:.8rem}
+    input,textarea,select{width:100%;padding:.85rem;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0d1322;color:#e5e7eb;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 6px var(--ring)}
+    .badge{font-size:.78rem;padding:.35rem .6rem;border:1px solid rgba(255,255,255,.14);border-radius:999px;color:#cbd5e1}
+    .marquee{display:flex;gap:1.6rem;overflow:auto;padding:.6rem 0}
+    .marquee .badge{flex:0 0 auto}
+    @media (max-width:900px){.hero-grid{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,1fr)}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Kapvin",
+    "url": "https://kapvin.example",
+    "logo": "https://kapvin.example/logo.png",
+    "sameAs": [
+      "https://www.facebook.com/kapvin",
+      "https://www.instagram.com/kapvin"
+    ],
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "telephone": "+91-9999999999",
+      "contactType": "customer service",
+      "areaServed": "IN",
+      "availableLanguage": ["en","hi"]
+    }]
+  }
+  </script>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container bar">
+      <a class="logo" href="#home" aria-label="Kapvin Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 19V5h2v5.5L13 5h3l-7.4 7.4L16 19h-3l-6-6V19H5z"/></svg>
+        </span>
+        <span>KAPVIN</span>
+      </a>
+      <div class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="chip">Trusted by fast‑moving teams</span>
+        <h1>Smart solutions that move your business forward.</h1>
+        <p class="lead">Kapvin provides end‑to‑end services — from digital setup and growth to on‑ground operations. Clear pricing, fast delivery, and support that cares.</p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+          <a href="#pricing" class="btn primary">View Pricing</a>
+          <a href="https://wa.me/919999999999?text=Hi%20Kapvin%2C%20I%20want%20to%20know%20more" target="_blank" class="btn ghost" rel="noopener">Chat on WhatsApp</a>
+        </div>
+        <div class="marquee" aria-label="Highlights" style="margin-top:1rem">
+          <span class="badge">24×7 Support</span>
+          <span class="badge">Pan‑India Service</span>
+          <span class="badge">SLA Backed</span>
+          <span class="badge">GST Invoices</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg>
+            <div>
+              <strong>Zero‑hassle onboarding</strong>
+              <p class="muted">We set up everything for you — you focus on growth.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M21 7L9 19l-5.5-5.5l1.4-1.4L9 16.2L19.6 5.6z"/></svg>
+            <div>
+              <strong>Pro‑grade reliability</strong>
+              <p class="muted">SLAs and monitoring keep your ops running smooth.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l9 6l-9 6l-9-6l9-6Zm0 8.5l7.74-5.16L12 4.62L4.26 6.34L12 11.5ZM3 13l9 6l9-6v2l-9 6l-9-6v-2Z"/></svg>
+            <div>
+              <strong>One partner for many needs</strong>
+              <p class="muted">Digital, marketing, logistics — all in one place.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h18v2H3zm0 7h18v2H3zm0 7h18v2H3z"/></svg>
+            <div>
+              <strong>Clear pricing</strong>
+              <p class="muted">Simple plans with no hidden fees.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI STRIP -->
+  <section>
+    <div class="container kpi">
+      <div class="card"><div class="muted">Active Clients</div><div class="price">120+</div></div>
+      <div class="card"><div class="muted">Avg. Response</div><div class="price">15m</div></div>
+      <div class="card"><div class="muted">Projects Delivered</div><div class="price">450+</div></div>
+      <div class="card"><div class="muted">NPS</div><div class="price">74</div></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Services</h2>
+        <span class="muted">Pick what you need — or combine.</span>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Website & App</h3>
+          <p class="muted">Modern, responsive sites and lightweight web apps — fast, secure, SEO‑friendly.</p>
+          <ul class="muted">
+            <li>Landing pages & shops</li>
+            <li>Custom dashboards</li>
+            <li>SEO setup & analytics</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Marketing & Growth</h3>
+          <p class="muted">Performance ads, WhatsApp funnels, creatives, and reporting in one stack.</p>
+          <ul class="muted">
+            <li>Meta & Google Ads</li>
+            <li>WhatsApp automation</li>
+            <li>Weekly insights</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Ops & Logistics</h3>
+          <p class="muted">On‑ground execution with SLAs — warehousing, audits, and field support.</p>
+          <ul class="muted">
+            <li>Warehouse audits</li>
+            <li>Inventory checks</li>
+            <li>Citywide dispatch</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <h2>Pricing</h2>
+        <span class="muted">Straightforward plans. Scale anytime.</span>
+      </div>
+      <div class="pricing">
+        <div class="card">
+          <div class="badge">Starter</div>
+          <div class="price">₹7,999</div>
+          <p class="muted">Great for new launches</p>
+          <ul class="muted">
+            <li>1 landing page</li>
+            <li>Basic SEO</li>
+            <li>WhatsApp contact</li>
+          </ul>
+          <a href="#contact" class="btn primary" style="margin-top:.6rem">Get Started</a>
+        </div>
+        <div class="card" style="outline:2px solid rgba(34,211,238,.3)">
+          <div class="badge">Growth (Popular)</div>
+          <div class="price">₹19,999</div>
+          <p class="muted">For scaling teams</p>
+          <ul class="muted">
+            <li>5 pages website</li>
+            <li>Speed & analytics</li>
+            <li>Ads setup</li>
+          </ul>
+          <a href="#contact" class="btn primary" style="margin-top:.6rem">Choose Growth</a>
+        </div>
+        <div class="card">
+          <div class="badge">Enterprise</div>
+          <div class="price">Custom</div>
+          <p class="muted">Tailor‑made solutions</p>
+          <ul class="muted">
+            <li>Custom workflows</li>
+            <li>Dedicated manager</li>
+            <li>Priority SLA</li>
+          </ul>
+          <a href="#contact" class="btn primary" style="margin-top:.6rem">Talk to Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / HIGHLIGHTS -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Kapvin</h2>
+        <span class="muted">Built for speed. Tuned for outcomes.</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <strong>Fast turnarounds</strong>
+          <p class="muted">Launch in days, not weeks — without compromising quality.</p>
+        </div>
+        <div class="card">
+          <strong>One‑stop partner</strong>
+          <p class="muted">Design, build, market, and support — handled end to end.</p>
+        </div>
+        <div class="card">
+          <strong>Transparent comms</strong>
+          <p class="muted">Clear SLAs, weekly updates, and a single point of contact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>FAQ</h2>
+        <span class="muted">Answers to common questions</span>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How soon can we start?</summary>
+          <p class="muted">Same week onboarding for Starter & Growth. Enterprise timelines depend on scope.</p>
+        </details>
+        <details>
+          <summary>Do you provide GST invoices?</summary>
+          <p class="muted">Yes. All plans include GST invoices and e‑way documentation if applicable.</p>
+        </details>
+        <details>
+          <summary>Can you manage ads as well?</summary>
+          <p class="muted">Yes, we can set up and manage Meta/Google campaigns with weekly reports.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <span class="muted">Tell us what you need — we’ll reply fast.</span>
+      </div>
+      <div class="grid-2">
+        <form class="card contact-form" onsubmit="sendMessage(event)">
+          <div class="grid-2">
+            <div>
+              <label class="muted">Name</label>
+              <input required name="name" placeholder="Your name" />
+            </div>
+            <div>
+              <label class="muted">Phone</label>
+              <input required name="phone" placeholder="Your phone" />
+            </div>
+          </div>
+          <div>
+            <label class="muted">Email</label>
+            <input type="email" name="email" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label class="muted">Service</label>
+            <select name="service">
+              <option>Website & App</option>
+              <option>Marketing & Growth</option>
+              <option>Ops & Logistics</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">Message</label>
+            <textarea required name="message" rows="4" placeholder="Tell us about your project"></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send Message</button>
+          <small class="muted">Or WhatsApp us: <a href="https://wa.me/919999999999" target="_blank" rel="noopener">+91 99999 99999</a></small>
+        </form>
+        <div class="card">
+          <h3>Office</h3>
+          <p class="muted">Kapvin HQ, Business District<br/>Gurugram, Haryana, India</p>
+          <div style="height:220px;border-radius:14px;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;background:radial-gradient(closest-side,rgba(10,124,255,.12),transparent 70%)">
+            <span class="muted">Embed map here</span>
+          </div>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+            <a class="btn" href="tel:+919999999999">Call</a>
+            <a class="btn" href="mailto:sales@kapvin.example">Email</a>
+            <a class="btn" href="#pricing">See Plans</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container" style="display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center">
+      <div class="logo" style="gap:.4rem">
+        <span class="logo-mark" aria-hidden="true" style="width:28px;height:28px;border-radius:10px"></span>
+        <strong>Kapvin</strong>
+      </div>
+      <div class="muted">© <span id="y"></span> Kapvin. All rights reserved.</div>
+      <div style="display:flex;gap:.6rem">
+        <a class="badge" href="#privacy">Privacy</a>
+        <a class="badge" href="#terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // simple contact handler — opens the user's mail app with prefilled body
+    function sendMessage(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const body = encodeURIComponent(`Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email||'-'}\nService: ${data.service}\n\nMessage:\n${data.message}`);
+      window.location.href = `mailto:sales@kapvin.example?subject=New%20Inquiry%20—%20${encodeURIComponent(data.name)}&body=${body}`;
+    }
+    // year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
